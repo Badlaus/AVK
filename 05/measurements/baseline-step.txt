@@ -1,0 +1,150 @@
+ Percent |	Source code & Disassembly of heat for cycles:u (2340 samples, percent: local period)
+----------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         : 3    Дизассемблирование раздела .text:
+         :
+         : 5    0000000000001840 <step>:
+         : 6    }
+         :
+         : 8    /* Не встраиваем: иначе perf покажет все время в main. */
+         : 9    __attribute__((noinline))
+         : 10   static void step(const float *cur, float *next, const int *metal, int n) {
+         : 11   for (int j = 1; j < n - 1; j++) {
+    0.00 :   1840:   lea    -0x1(%rcx),%r10d
+    0.00 :   1844:   cmp    $0x1,%r10d
+    0.00 :   1848:   jle    199d <step+0x15d>
+         : 15   for (int i = 1; i < n - 1; i++) {
+         : 16   size_t k = (size_t)i * (size_t)n + (size_t)j;
+    0.00 :   184e:   mov    %ecx,%r8d
+    0.00 :   1851:   mov    %rdi,%rax
+    0.00 :   1854:   movss  0x7b0(%rip),%xmm4        # 200c <_IO_stdin_used+0xc>
+         : 20   static void step(const float *cur, float *next, const int *metal, int n) {
+    0.00 :   185c:   push   %r13
+    0.00 :   185e:   lea    0x0(,%r8,4),%rdi
+         :
+         : 24   float am = metal[k] ? ALPHA_METAL : ALPHA_POLYMER;
+    0.00 :   1866:   movss  0x796(%rip),%xmm3        # 2004 <_IO_stdin_used+0x4>
+         : 26   static void step(const float *cur, float *next, const int *metal, int n) {
+    0.00 :   186e:   push   %r12
+    0.00 :   1870:   mov    %r10d,%r13d
+    0.00 :   1873:   mov    %rdi,%r9
+    0.00 :   1876:   push   %rbp
+    0.00 :   1877:   lea    0x4(%rdx,%rdi,1),%r12
+    0.00 :   187c:   lea    0x4(%rax,%rdi,1),%rbp
+         : 33   float am = metal[k] ? ALPHA_METAL : ALPHA_POLYMER;
+    0.00 :   1881:   movss  0x77f(%rip),%xmm5        # 2008 <_IO_stdin_used+0x8>
+         : 35   static void step(const float *cur, float *next, const int *metal, int n) {
+    0.00 :   1889:   push   %rbx
+    0.00 :   188a:   neg    %r9
+    0.00 :   188d:   lea    0x4(%rsi,%rdi,1),%rbx
+         : 39   size_t k = (size_t)i * (size_t)n + (size_t)j;
+    0.00 :   1892:   mov    $0x1,%r11d
+    0.00 :   1898:   nopl   0x0(%rax,%rax,1)
+    0.00 :   18a0:   mov    %rbx,%rsi
+    0.00 :   18a3:   mov    %rbp,%rdx
+    0.00 :   18a6:   mov    %r12,%rax
+         : 45   for (int i = 1; i < n - 1; i++) {
+    0.00 :   18a9:   mov    $0x1,%ecx
+    0.00 :   18ae:   xchg   %ax,%ax
+         : 48   float am = metal[k] ? ALPHA_METAL : ALPHA_POLYMER;
+    0.00 :   18b0:   movaps %xmm3,%xmm8
+    0.00 :   18b4:   cmpl   $0x0,(%rax)
+    4.44 :   18b7:   je     18bd <step+0x7d>
+    0.00 :   18b9:   movaps %xmm5,%xmm8
+         : 53   float an = metal[k - 1] ? ALPHA_METAL : ALPHA_POLYMER;
+    0.43 :   18bd:   movaps %xmm3,%xmm9
+    0.34 :   18c1:   cmpl   $0x0,-0x4(%rax)
+    0.64 :   18c5:   je     18cb <step+0x8b>
+    0.04 :   18c7:   movaps %xmm5,%xmm9
+         : 58   float as = metal[k + 1] ? ALPHA_METAL : ALPHA_POLYMER;
+    1.02 :   18cb:   movaps %xmm3,%xmm6
+    1.03 :   18ce:   cmpl   $0x0,0x4(%rax)
+    2.95 :   18d2:   je     18d7 <step+0x97>
+    0.04 :   18d4:   movaps %xmm5,%xmm6
+         : 63   float aw = metal[k - (size_t)n] ? ALPHA_METAL : ALPHA_POLYMER;
+    1.24 :   18d7:   movaps %xmm3,%xmm2
+    1.28 :   18da:   cmpl   $0x0,(%rax,%r9,1)
+   18.99 :   18df:   je     18e4 <step+0xa4>
+    0.00 :   18e1:   movaps %xmm5,%xmm2
+         : 68   float ae = metal[k + (size_t)n] ? ALPHA_METAL : ALPHA_POLYMER;
+    0.26 :   18e4:   movaps %xmm3,%xmm1
+    0.51 :   18e7:   cmpl   $0x0,(%rax,%r8,4)
+   13.88 :   18ec:   je     18f1 <step+0xb1>
+    0.00 :   18ee:   movaps %xmm5,%xmm1
+         :
+         : 74   float cn = 0.5f * (am + an);
+    2.82 :   18f1:   addss  %xmm8,%xmm9
+         : 76   float cs = 0.5f * (am + as);
+    3.03 :   18f6:   addss  %xmm8,%xmm6
+         : 78   for (int i = 1; i < n - 1; i++) {
+    0.00 :   18fb:   add    $0x1,%ecx
+    0.00 :   18fe:   add    %rdi,%rax
+         : 81   float cw = 0.5f * (am + aw);
+         : 82   float ce = 0.5f * (am + ae);
+         : 83   float v = cur[k];
+    0.00 :   1901:   movss  (%rdx),%xmm7
+         :
+         : 86   next[k] = v
+         : 87   + cn * (cur[k - 1] - v)
+   14.42 :   1905:   movss  -0x4(%rdx),%xmm0
+         : 89   float cw = 0.5f * (am + aw);
+    0.13 :   190a:   addss  %xmm8,%xmm2
+         : 91   float ce = 0.5f * (am + ae);
+    0.09 :   190f:   addss  %xmm8,%xmm1
+         : 93   float cn = 0.5f * (am + an);
+    0.13 :   1914:   mulss  %xmm4,%xmm9
+         : 95   + cn * (cur[k - 1] - v)
+    0.30 :   1919:   subss  %xmm7,%xmm0
+         : 97   float cs = 0.5f * (am + as);
+    1.11 :   191d:   mulss  %xmm4,%xmm6
+         : 99   float cw = 0.5f * (am + aw);
+    0.09 :   1921:   mulss  %xmm4,%xmm2
+         : 101  float ce = 0.5f * (am + ae);
+    0.08 :   1925:   mulss  %xmm4,%xmm1
+         : 103  + cn * (cur[k - 1] - v)
+    0.09 :   1929:   mulss  %xmm9,%xmm0
+         : 105  + cs * (cur[k + 1] - v)
+    1.92 :   192e:   movss  0x4(%rdx),%xmm9
+    0.13 :   1934:   subss  %xmm7,%xmm9
+    0.09 :   1939:   mulss  %xmm9,%xmm6
+         : 109  + cn * (cur[k - 1] - v)
+    0.89 :   193e:   addss  %xmm7,%xmm0
+         : 111  + cs * (cur[k + 1] - v)
+    0.17 :   1942:   addss  %xmm6,%xmm0
+         : 113  + cw * (cur[k - (size_t)n] - v)
+    1.49 :   1946:   movss  (%rdx,%r9,1),%xmm6
+    8.42 :   194c:   subss  %xmm7,%xmm6
+    0.51 :   1950:   mulss  %xmm6,%xmm2
+    0.94 :   1954:   addss  %xmm2,%xmm0
+         : 118  + ce * (cur[k + (size_t)n] - v);
+    1.20 :   1958:   movss  (%rdx,%r8,4),%xmm2
+         : 120  for (int i = 1; i < n - 1; i++) {
+    8.79 :   195e:   add    %rdi,%rdx
+         : 122  + ce * (cur[k + (size_t)n] - v);
+    0.04 :   1961:   subss  %xmm7,%xmm2
+    0.55 :   1965:   mulss  %xmm2,%xmm1
+    0.89 :   1969:   addss  %xmm1,%xmm0
+         : 126  next[k] = v
+    1.32 :   196d:   movss  %xmm0,(%rsi)
+         : 128  for (int i = 1; i < n - 1; i++) {
+    3.24 :   1971:   add    %rdi,%rsi
+    0.04 :   1974:   cmp    %r10d,%ecx
+    0.00 :   1977:   jne    18b0 <step+0x70>
+         : 132  for (int j = 1; j < n - 1; j++) {
+    0.00 :   197d:   add    $0x1,%r11
+    0.00 :   1981:   add    $0x4,%r12
+    0.00 :   1985:   add    $0x4,%rbp
+    0.00 :   1989:   add    $0x4,%rbx
+    0.00 :   198d:   cmp    %r11,%r13
+    0.00 :   1990:   jne    18a0 <step+0x60>
+         : 139  }
+         : 140  }
+         : 141  }
+    0.00 :   1996:   pop    %rbx
+    0.00 :   1997:   pop    %rbp
+    0.00 :   1998:   pop    %r12
+    0.00 :   199a:   pop    %r13
+    0.00 :   199c:   ret
+    0.00 :   199d:   ret

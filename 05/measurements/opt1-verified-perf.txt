@@ -1,0 +1,16 @@
+# started on Thu Dec  3 20:04:07 2026
+
+
+ Performance counter stats for './build/heat-opt1 --n 2048 --steps 200' (5 runs):
+
+         16 048,28 msec task-clock:u                                                            ( +-  1,31% )
+    87 039 128 398      cycles:u                                                                ( +-  1,36% )
+    39 253 092 905      instructions:u                                                          ( +-  0,00% )
+     1 982 342 319      branches:u                                                              ( +-  0,00% )
+         1 714 193      branch-misses:u                                                         ( +-  0,02% )
+    10 183 479 559      cache-references:u                                                      ( +-  0,93% )
+       502 761 324      cache-misses:u                                                          ( +-  2,15% )
+             1 119      page-faults:u                                                           ( +-  0,03% )
+
+      16,049841933 +- 0,209702489 seconds time elapsed  ( +-  1,31% )
+

@@ -1,0 +1,16 @@
+# started on Thu Dec  3 19:29:30 2026
+
+
+ Performance counter stats for './heat --n 2048 --steps 200' (5 runs):
+
+         24 830,37 msec task-clock:u                                                            ( +-  1,60% )
+   134 317 389 593      cycles:u                                                                ( +-  1,60% )
+    46 369 133 114      instructions:u                                                          ( +-  0,00% )
+     6 168 477 573      branches:u                                                              ( +-  0,00% )
+     1 319 741 120      branch-misses:u                                                         ( +-  0,06% )
+    17 280 215 839      cache-references:u                                                      ( +-  1,83% )
+       741 860 591      cache-misses:u                                                          ( +-  5,60% )
+             1 119      page-faults:u                                                           ( +-  0,03% )
+
+      24,832113464 +- 0,396975583 seconds time elapsed  ( +-  1,60% )
+

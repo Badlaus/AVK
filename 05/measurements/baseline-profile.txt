@@ -1,0 +1,61 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 2K of event 'cycles:u'
+# Event count (approx.): 134755123993
+#
+# Overhead  Command  Shared Object         Symbol                
+# ........  .......  ....................  ......................
+#
+    94.75%  heat     heat                  [.] step
+            |
+            ---step
+               main
+               0x7f29c2a27c8d
+               __libc_start_main
+               _start
+
+     1.63%  heat     heat                  [.] max_temp
+            |
+            ---max_temp
+               main
+               0x7f29c2a27c8d
+               __libc_start_main
+               _start
+
+     1.62%  heat     heat                  [.] total_heat
+            |
+            ---total_heat
+               main
+               0x7f29c2a27c8d
+               __libc_start_main
+               _start
+
+     1.02%  heat     heat                  [.] temperature_hist
+            |
+            ---temperature_hist
+               main
+               0x7f29c2a27c8d
+               __libc_start_main
+               _start
+
+     0.24%  heat     libc.so.6             [.] 0x00000000001b7fdb
+     0.16%  heat     libc.so.6             [.] 0x00000000001b7fe1
+     0.12%  heat     [unknown]             [k] 0000000000000000
+     0.08%  heat     libc.so.6             [.] 0x00000000001b7fcd
+     0.08%  heat     libc.so.6             [.] 0x00000000001b8010
+     0.08%  heat     libc.so.6             [.] 0x00000000001b7fbf
+     0.04%  heat     libc.so.6             [.] 0x00000000001b8008
+     0.04%  heat     libc.so.6             [.] 0x00000000001b7fb9
+     0.04%  heat     libc.so.6             [.] 0x00000000001b7fd4
+     0.04%  heat     libc.so.6             [.] 0x00000000001b7fb2
+     0.04%  heat     libc.so.6             [.] 0x00000000001b7fab
+     0.02%  heat     heat                  [.] main
+     0.00%  heat     ld-linux-x86-64.so.2  [.] 0x0000000000029b4c
+
+
+#
+# (Tip: To group events which need to be collected together for accuracy use {}: perf record -e {cycles,branches}' ...)
+#

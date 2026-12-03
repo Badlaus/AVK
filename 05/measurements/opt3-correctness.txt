@@ -1,0 +1,2 @@
+OK: build/512x100.txt совпадает с expected/512x100.txt
+OK: build/2048x200.txt совпадает с expected/2048x200.txt

@@ -1,0 +1,11 @@
+run,version,seconds
+1,baseline,25.220755
+1,opt1,16.590368
+2,opt1,15.936091
+2,baseline,24.086827
+3,baseline,24.160074
+3,opt1,15.985903
+4,opt1,15.980363
+4,baseline,25.349275
+5,baseline,25.682486
+5,opt1,15.914492
