@@ -1,0 +1,4 @@
+1	Data	48K
+1	Instruction	32K
+2	Unified	1280K
+3	Unified	12288K

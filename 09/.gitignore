@@ -1,0 +1,7 @@
+*
+!/.gitignore
+!/*.c
+!/*.py
+!/README.md
+!/measurements/
+!/measurements/**
