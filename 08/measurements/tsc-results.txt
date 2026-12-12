@@ -1,0 +1,6 @@
+Inline rdtsc: 11729598046224
+Intrinsic rdtsc: 11729598046262
+Empty loop: 0.375 TSC ticks/iteration
+Empty loop: 0.144 ns/iteration
+Dependent memory loop: 3.768 TSC ticks/iteration
+Dependent memory loop: 1.443 ns/iteration

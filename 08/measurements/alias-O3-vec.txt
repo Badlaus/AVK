@@ -1,0 +1,16 @@
+alias.c:5:23: optimized: loop vectorized using 16 byte vectors and unroll factor 4
+alias.c:5:23: optimized:  loop versioned for vectorization because of possible aliasing
+alias.c:5:23: optimized: epilogue loop vectorized using 8 byte vectors and unroll factor 2
+alias.c:3:6: note: vectorized 1 loops in function.
+alias.c:3:6: note: ***** Analysis failed with vector mode V4SI
+alias.c:3:6: note: ***** The result for vector mode V16QI would be the same
+alias.c:3:6: note: ***** Re-trying analysis with vector mode V8QI
+alias.c:3:6: note: ***** Analysis failed with vector mode V8QI
+alias.c:3:6: note: ***** Re-trying analysis with vector mode V4QI
+alias.c:3:6: note: ***** Analysis failed with vector mode V4QI
+alias.c:5:23: optimized: loop vectorized using 16 byte vectors and unroll factor 4
+alias.c:13:23: optimized: loop vectorized using 16 byte vectors and unroll factor 4
+alias.c:9:5: note: vectorized 2 loops in function.
+alias.c:20:5: missed: statement clobbers memory: printf ("%d\n", _2);
+alias.c:20:5: note: ***** Analysis failed with vector mode V4SI
+alias.c:20:5: note: ***** Skipping vector mode V16QI, which would repeat the analysis for V4SI

@@ -1,0 +1,6 @@
+=== O2 ===
+Without restrict: 1 2 4 8 16 32 64 128 
+With restrict:    1 2 4 6 8 10 20 40 
+=== O3 ===
+Without restrict: 1 2 4 8 16 32 64 128 
+With restrict:    1 2 4 6 8 16 12 14 

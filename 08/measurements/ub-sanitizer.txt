@@ -1,0 +1,91 @@
+=== UB1 O1 UBSan ===
+1
+Exit code: 0
+=== UB1 O2 UBSan ===
+1
+Exit code: 0
+=== UB2 O1 UBSan ===
+ub2.c:5:14: runtime error: left shift of negative value -1
+    #0 0x5596cb9df16d in g /home/bvs/AVK/08/ub2.c:5
+    #1 0x5596cb9df17b in main /home/bvs/AVK/08/ub2.c:10
+    #2 0x7fe177a27780  (/usr/lib/libc.so.6+0x27780) (BuildId: 6961407ef2e7877eabf5ed8c5a39aea9de7194c1)
+    #3 0x7fe177a278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: 6961407ef2e7877eabf5ed8c5a39aea9de7194c1)
+    #4 0x5596cb9df074 in _start (/home/bvs/AVK/08/ub2_O1_ubsan+0x1074) (BuildId: 15b09cd6bba116d0ba3718ca5ab82acc51c678f2)
+
+Exit code: 1
+=== UB2 O2 UBSan ===
+ub2.c:5:14: runtime error: left shift of negative value -1
+    #0 0x556d1c7e706d in g /home/bvs/AVK/08/ub2.c:5
+    #1 0x556d1c7e706d in g /home/bvs/AVK/08/ub2.c:3
+    #2 0x556d1c7e706d in main /home/bvs/AVK/08/ub2.c:10
+    #3 0x7f643a427780  (/usr/lib/libc.so.6+0x27780) (BuildId: 6961407ef2e7877eabf5ed8c5a39aea9de7194c1)
+    #4 0x7f643a4278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: 6961407ef2e7877eabf5ed8c5a39aea9de7194c1)
+    #5 0x556d1c7e7094 in _start (/home/bvs/AVK/08/ub2_O2_ubsan+0x1094) (BuildId: 788328e8bc88d77ee50cfb680857b80ca00f1f4b)
+
+Exit code: 1
+=== UB3 O1 UBSan ===
+ub3.c:6:14: runtime error: shift exponent 64 is too large for 64-bit type 'long unsigned int'
+    #0 0x55e3e5851150 in h /home/bvs/AVK/08/ub3.c:6
+    #1 0x55e3e585115e in main /home/bvs/AVK/08/ub3.c:11
+    #2 0x7f79f8427780  (/usr/lib/libc.so.6+0x27780) (BuildId: 6961407ef2e7877eabf5ed8c5a39aea9de7194c1)
+    #3 0x7f79f84278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: 6961407ef2e7877eabf5ed8c5a39aea9de7194c1)
+    #4 0x55e3e5851064 in _start (/home/bvs/AVK/08/ub3_O1_ubsan+0x1064) (BuildId: 1c454e93dcfd441299e8102561616518eb6f6080)
+
+Exit code: 1
+=== UB3 O2 UBSan ===
+ub3.c:6:14: runtime error: shift exponent 64 is too large for 64-bit type 'long unsigned int'
+    #0 0x557dae618054 in h /home/bvs/AVK/08/ub3.c:6
+    #1 0x557dae61805f in main /home/bvs/AVK/08/ub3.c:11
+    #2 0x7f4c17427780  (/usr/lib/libc.so.6+0x27780) (BuildId: 6961407ef2e7877eabf5ed8c5a39aea9de7194c1)
+    #3 0x7f4c174278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: 6961407ef2e7877eabf5ed8c5a39aea9de7194c1)
+    #4 0x557dae618084 in _start (/home/bvs/AVK/08/ub3_O2_ubsan+0x1084) (BuildId: 318cd470f02cfd72687cf166b27c2b4cb4e6a74b)
+
+Exit code: 1
+=== UB4 O1 UBSan ===
+ub4.c:5:9: runtime error: load of null pointer of type 'int'
+    #0 0x55e2e8b3316e in f /home/bvs/AVK/08/ub4.c:5
+    #1 0x55e2e8b33182 in main /home/bvs/AVK/08/ub4.c:15
+    #2 0x7f109c627780  (/usr/lib/libc.so.6+0x27780) (BuildId: 6961407ef2e7877eabf5ed8c5a39aea9de7194c1)
+    #3 0x7f109c6278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: 6961407ef2e7877eabf5ed8c5a39aea9de7194c1)
+    #4 0x55e2e8b33074 in _start (/home/bvs/AVK/08/ub4_O1_ubsan+0x1074) (BuildId: 06dcd76574b1e0bb7388bd530c6c5643f732eb98)
+
+Exit code: 1
+=== UB4 O2 UBSan ===
+ub4.c:5:9: runtime error: load of null pointer of type 'int'
+    #0 0x55e33b5b4051 in f /home/bvs/AVK/08/ub4.c:5
+    #1 0x55e33b5b4051 in main /home/bvs/AVK/08/ub4.c:15
+    #2 0x7fa0cd627780  (/usr/lib/libc.so.6+0x27780) (BuildId: 6961407ef2e7877eabf5ed8c5a39aea9de7194c1)
+    #3 0x7fa0cd6278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: 6961407ef2e7877eabf5ed8c5a39aea9de7194c1)
+    #4 0x55e33b5b4084 in _start (/home/bvs/AVK/08/ub4_O2_ubsan+0x1084) (BuildId: 4c34d792b6e787151aae2e6cfbf46d922b483a61)
+
+Exit code: 1
+=== UB5 O1 UBSan ===
+ub5.c:8:21: runtime error: index 10 out of bounds for type 'int [10]'
+    #0 0x55737df481a2 in contains /home/bvs/AVK/08/ub5.c:8
+    #1 0x55737df48243 in main /home/bvs/AVK/08/ub5.c:17
+    #2 0x7f24dfa27780  (/usr/lib/libc.so.6+0x27780) (BuildId: 6961407ef2e7877eabf5ed8c5a39aea9de7194c1)
+    #3 0x7f24dfa278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: 6961407ef2e7877eabf5ed8c5a39aea9de7194c1)
+    #4 0x55737df480a4 in _start (/home/bvs/AVK/08/ub5_O1_ubsan+0x10a4) (BuildId: 97104fe7474fd50987eece61f3a733759d8fb69d)
+
+Exit code: 1
+=== UB5 O2 UBSan ===
+ub5.c:8:21: runtime error: index 10 out of bounds for type 'int [10]'
+    #0 0x564e7c58210a in contains /home/bvs/AVK/08/ub5.c:8
+    #1 0x564e7c58210a in main /home/bvs/AVK/08/ub5.c:17
+    #2 0x7f9dbde27780  (/usr/lib/libc.so.6+0x27780) (BuildId: 6961407ef2e7877eabf5ed8c5a39aea9de7194c1)
+    #3 0x7f9dbde278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: 6961407ef2e7877eabf5ed8c5a39aea9de7194c1)
+    #4 0x564e7c582134 in _start (/home/bvs/AVK/08/ub5_O2_ubsan+0x1134) (BuildId: 3d106c71877699d1ef2437f84117de40c733f17e)
+
+Exit code: 1
+=== UB6 O1 UBSan ===
+10
+Exit code: 0
+=== UB6 O2 UBSan ===
+5
+Exit code: 0
+=== UB7 O1 UBSan ===
+0
+Exit code: 0
+=== UB7 O2 UBSan ===
+0
+Exit code: 0

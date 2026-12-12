@@ -1,0 +1,28 @@
+
+opt_O1:     формат файла elf64-x86-64
+
+
+Дизассемблирование раздела .init:
+
+Дизассемблирование раздела .plt:
+
+Дизассемблирование раздела .text:
+
+000000000000119f <add_arrays>:
+    119f:	48 85 c9             	test   rcx,rcx
+    11a2:	74 31                	je     11d5 <add_arrays+0x36>
+    11a4:	b8 00 00 00 00       	mov    eax,0x0
+    11a9:	90                   	nop
+    11aa:	66 66 2e 0f 1f 84 00 	data16 cs nop WORD PTR [rax+rax*1+0x0]
+    11b1:	00 00 00 00 
+    11b5:	66 66 2e 0f 1f 84 00 	data16 cs nop WORD PTR [rax+rax*1+0x0]
+    11bc:	00 00 00 00 
+    11c0:	44 8b 04 82          	mov    r8d,DWORD PTR [rdx+rax*4]
+    11c4:	44 03 04 86          	add    r8d,DWORD PTR [rsi+rax*4]
+    11c8:	44 89 04 87          	mov    DWORD PTR [rdi+rax*4],r8d
+    11cc:	48 83 c0 01          	add    rax,0x1
+    11d0:	48 39 c1             	cmp    rcx,rax
+    11d3:	75 eb                	jne    11c0 <add_arrays+0x21>
+    11d5:	c3                   	ret
+
+Дизассемблирование раздела .fini:

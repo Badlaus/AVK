@@ -1,0 +1,24 @@
+=== O0, x=0 ===
+10
+Exit code: 0
+=== O0, x=1 ===
+20
+Exit code: 0
+=== O0, x=2 ===
+30
+Exit code: 0
+=== O0, x=3 ===
+3
+Exit code: 0
+=== O2, x=0 ===
+10
+Exit code: 0
+=== O2, x=1 ===
+20
+Exit code: 0
+=== O2, x=2 ===
+30
+Exit code: 0
+=== O2, x=3 ===
+40
+Exit code: 0

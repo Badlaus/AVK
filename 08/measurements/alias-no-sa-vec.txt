@@ -1,0 +1,15 @@
+alias.c:5:23: missed: couldn't vectorize loop
+alias.c:5:23: missed: no stmts to vectorize.
+alias.c:3:6: note: vectorized 0 loops in function.
+alias.c:6:21: note: ***** Analysis failed with vector mode V4SI
+alias.c:6:21: note: ***** The result for vector mode V16QI would be the same
+alias.c:6:21: note: ***** Re-trying analysis with vector mode V8QI
+alias.c:6:21: note: ***** Analysis failed with vector mode V8QI
+alias.c:6:21: note: ***** Re-trying analysis with vector mode V4QI
+alias.c:6:21: note: ***** Analysis failed with vector mode V4QI
+alias.c:5:23: optimized: loop vectorized using 16 byte vectors and unroll factor 4
+alias.c:13:23: optimized: loop vectorized using 16 byte vectors and unroll factor 4
+alias.c:9:5: note: vectorized 2 loops in function.
+alias.c:20:5: missed: statement clobbers memory: printf ("%d\n", _2);
+alias.c:20:5: note: ***** Analysis failed with vector mode V4SI
+alias.c:20:5: note: ***** Skipping vector mode V16QI, which would repeat the analysis for V4SI

@@ -1,0 +1,163 @@
+
+assume:     формат файла elf64-x86-64
+
+
+Дизассемблирование раздела .init:
+
+0000000000001000 <_init>:
+    1000:	f3 0f 1e fa          	endbr64
+    1004:	48 83 ec 08          	sub    rsp,0x8
+    1008:	48 8b 05 c9 2f 00 00 	mov    rax,QWORD PTR [rip+0x2fc9]        # 3fd8 <__gmon_start__>
+    100f:	48 85 c0             	test   rax,rax
+    1012:	74 02                	je     1016 <_init+0x16>
+    1014:	ff d0                	call   rax
+    1016:	48 83 c4 08          	add    rsp,0x8
+    101a:	c3                   	ret
+
+Дизассемблирование раздела .plt:
+
+0000000000001020 <printf@plt-0x10>:
+    1020:	ff 35 ca 2f 00 00    	push   QWORD PTR [rip+0x2fca]        # 3ff0 <_GLOBAL_OFFSET_TABLE_+0x8>
+    1026:	ff 25 cc 2f 00 00    	jmp    QWORD PTR [rip+0x2fcc]        # 3ff8 <_GLOBAL_OFFSET_TABLE_+0x10>
+    102c:	0f 1f 40 00          	nop    DWORD PTR [rax+0x0]
+
+0000000000001030 <printf@plt>:
+    1030:	ff 25 ca 2f 00 00    	jmp    QWORD PTR [rip+0x2fca]        # 4000 <printf@GLIBC_2.2.5>
+    1036:	68 00 00 00 00       	push   0x0
+    103b:	e9 e0 ff ff ff       	jmp    1020 <_init+0x20>
+
+0000000000001040 <__isoc23_strtol@plt>:
+    1040:	ff 25 c2 2f 00 00    	jmp    QWORD PTR [rip+0x2fc2]        # 4008 <__isoc23_strtol@GLIBC_2.38>
+    1046:	68 01 00 00 00       	push   0x1
+    104b:	e9 d0 ff ff ff       	jmp    1020 <_init+0x20>
+
+Дизассемблирование раздела .text:
+
+0000000000001050 <main>:
+    1050:	48 83 ec 18          	sub    rsp,0x18
+    1054:	83 ff 01             	cmp    edi,0x1
+    1057:	7f 31                	jg     108a <main+0x3a>
+    1059:	be 05 00 00 00       	mov    esi,0x5
+    105e:	48 8d 3d 9f 0f 00 00 	lea    rdi,[rip+0xf9f]        # 2004 <_IO_stdin_used+0x4>
+    1065:	31 c0                	xor    eax,eax
+    1067:	e8 c4 ff ff ff       	call   1030 <printf@plt>
+    106c:	b9 0a 00 00 00       	mov    ecx,0xa
+    1071:	d1 f9                	sar    ecx,1
+    1073:	48 8d 3d 9e 0f 00 00 	lea    rdi,[rip+0xf9e]        # 2018 <_IO_stdin_used+0x18>
+    107a:	31 c0                	xor    eax,eax
+    107c:	89 ce                	mov    esi,ecx
+    107e:	e8 ad ff ff ff       	call   1030 <printf@plt>
+    1083:	31 c0                	xor    eax,eax
+    1085:	48 83 c4 18          	add    rsp,0x18
+    1089:	c3                   	ret
+    108a:	48 8b 7e 08          	mov    rdi,QWORD PTR [rsi+0x8]
+    108e:	ba 0a 00 00 00       	mov    edx,0xa
+    1093:	31 f6                	xor    esi,esi
+    1095:	e8 a6 ff ff ff       	call   1040 <__isoc23_strtol@plt>
+    109a:	be 02 00 00 00       	mov    esi,0x2
+    109f:	48 8d 3d 5e 0f 00 00 	lea    rdi,[rip+0xf5e]        # 2004 <_IO_stdin_used+0x4>
+    10a6:	99                   	cdq
+    10a7:	89 44 24 0c          	mov    DWORD PTR [rsp+0xc],eax
+    10ab:	f7 fe                	idiv   esi
+    10ad:	89 c6                	mov    esi,eax
+    10af:	31 c0                	xor    eax,eax
+    10b1:	e8 7a ff ff ff       	call   1030 <printf@plt>
+    10b6:	8b 4c 24 0c          	mov    ecx,DWORD PTR [rsp+0xc]
+    10ba:	eb b5                	jmp    1071 <main+0x21>
+    10bc:	0f 1f 40 00          	nop    DWORD PTR [rax+0x0]
+
+00000000000010c0 <_start>:
+    10c0:	f3 0f 1e fa          	endbr64
+    10c4:	31 ed                	xor    ebp,ebp
+    10c6:	49 89 d1             	mov    r9,rdx
+    10c9:	5e                   	pop    rsi
+    10ca:	48 89 e2             	mov    rdx,rsp
+    10cd:	48 83 e4 f0          	and    rsp,0xfffffffffffffff0
+    10d1:	50                   	push   rax
+    10d2:	54                   	push   rsp
+    10d3:	45 31 c0             	xor    r8d,r8d
+    10d6:	31 c9                	xor    ecx,ecx
+    10d8:	48 8d 3d 71 ff ff ff 	lea    rdi,[rip+0xffffffffffffff71]        # 1050 <main>
+    10df:	ff 15 e3 2e 00 00    	call   QWORD PTR [rip+0x2ee3]        # 3fc8 <__libc_start_main@GLIBC_2.34>
+    10e5:	f4                   	hlt
+    10e6:	66 2e 0f 1f 84 00 00 	cs nop WORD PTR [rax+rax*1+0x0]
+    10ed:	00 00 00 
+
+00000000000010f0 <deregister_tm_clones>:
+    10f0:	48 8d 3d 29 2f 00 00 	lea    rdi,[rip+0x2f29]        # 4020 <__TMC_END__>
+    10f7:	48 8d 05 22 2f 00 00 	lea    rax,[rip+0x2f22]        # 4020 <__TMC_END__>
+    10fe:	48 39 f8             	cmp    rax,rdi
+    1101:	74 15                	je     1118 <deregister_tm_clones+0x28>
+    1103:	48 8b 05 c6 2e 00 00 	mov    rax,QWORD PTR [rip+0x2ec6]        # 3fd0 <_ITM_deregisterTMCloneTable>
+    110a:	48 85 c0             	test   rax,rax
+    110d:	74 09                	je     1118 <deregister_tm_clones+0x28>
+    110f:	ff e0                	jmp    rax
+    1111:	0f 1f 80 00 00 00 00 	nop    DWORD PTR [rax+0x0]
+    1118:	c3                   	ret
+    1119:	0f 1f 80 00 00 00 00 	nop    DWORD PTR [rax+0x0]
+
+0000000000001120 <register_tm_clones>:
+    1120:	48 8d 3d f9 2e 00 00 	lea    rdi,[rip+0x2ef9]        # 4020 <__TMC_END__>
+    1127:	48 8d 35 f2 2e 00 00 	lea    rsi,[rip+0x2ef2]        # 4020 <__TMC_END__>
+    112e:	48 29 fe             	sub    rsi,rdi
+    1131:	48 89 f0             	mov    rax,rsi
+    1134:	48 c1 ee 3f          	shr    rsi,0x3f
+    1138:	48 c1 f8 03          	sar    rax,0x3
+    113c:	48 01 c6             	add    rsi,rax
+    113f:	48 d1 fe             	sar    rsi,1
+    1142:	74 14                	je     1158 <register_tm_clones+0x38>
+    1144:	48 8b 05 95 2e 00 00 	mov    rax,QWORD PTR [rip+0x2e95]        # 3fe0 <_ITM_registerTMCloneTable>
+    114b:	48 85 c0             	test   rax,rax
+    114e:	74 08                	je     1158 <register_tm_clones+0x38>
+    1150:	ff e0                	jmp    rax
+    1152:	66 0f 1f 44 00 00    	nop    WORD PTR [rax+rax*1+0x0]
+    1158:	c3                   	ret
+    1159:	0f 1f 80 00 00 00 00 	nop    DWORD PTR [rax+0x0]
+
+0000000000001160 <__do_global_dtors_aux>:
+    1160:	f3 0f 1e fa          	endbr64
+    1164:	80 3d b5 2e 00 00 00 	cmp    BYTE PTR [rip+0x2eb5],0x0        # 4020 <__TMC_END__>
+    116b:	75 33                	jne    11a0 <__do_global_dtors_aux+0x40>
+    116d:	55                   	push   rbp
+    116e:	48 83 3d 4a 2e 00 00 	cmp    QWORD PTR [rip+0x2e4a],0x0        # 3fc0 <__cxa_finalize@GLIBC_2.2.5>
+    1175:	00 
+    1176:	48 89 e5             	mov    rbp,rsp
+    1179:	74 0d                	je     1188 <__do_global_dtors_aux+0x28>
+    117b:	48 8b 3d 96 2e 00 00 	mov    rdi,QWORD PTR [rip+0x2e96]        # 4018 <__dso_handle>
+    1182:	ff 15 38 2e 00 00    	call   QWORD PTR [rip+0x2e38]        # 3fc0 <__cxa_finalize@GLIBC_2.2.5>
+    1188:	e8 63 ff ff ff       	call   10f0 <deregister_tm_clones>
+    118d:	c6 05 8c 2e 00 00 01 	mov    BYTE PTR [rip+0x2e8c],0x1        # 4020 <__TMC_END__>
+    1194:	5d                   	pop    rbp
+    1195:	c3                   	ret
+    1196:	66 2e 0f 1f 84 00 00 	cs nop WORD PTR [rax+rax*1+0x0]
+    119d:	00 00 00 
+    11a0:	c3                   	ret
+    11a1:	0f 1f 40 00          	nop    DWORD PTR [rax+0x0]
+    11a5:	66 66 2e 0f 1f 84 00 	data16 cs nop WORD PTR [rax+rax*1+0x0]
+    11ac:	00 00 00 00 
+
+00000000000011b0 <frame_dummy>:
+    11b0:	f3 0f 1e fa          	endbr64
+    11b4:	e9 67 ff ff ff       	jmp    1120 <register_tm_clones>
+    11b9:	0f 1f 80 00 00 00 00 	nop    DWORD PTR [rax+0x0]
+
+00000000000011c0 <half_plain(int)>:
+    11c0:	89 f8                	mov    eax,edi
+    11c2:	c1 e8 1f             	shr    eax,0x1f
+    11c5:	01 f8                	add    eax,edi
+    11c7:	d1 f8                	sar    eax,1
+    11c9:	c3                   	ret
+    11ca:	66 0f 1f 44 00 00    	nop    WORD PTR [rax+rax*1+0x0]
+
+00000000000011d0 <half(int)>:
+    11d0:	89 f8                	mov    eax,edi
+    11d2:	d1 f8                	sar    eax,1
+    11d4:	c3                   	ret
+
+Дизассемблирование раздела .fini:
+
+00000000000011d8 <_fini>:
+    11d8:	f3 0f 1e fa          	endbr64
+    11dc:	48 83 ec 08          	sub    rsp,0x8
+    11e0:	48 83 c4 08          	add    rsp,0x8
+    11e4:	c3                   	ret

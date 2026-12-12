@@ -1,0 +1,4 @@
+aligned.c:12:12: runtime error: load of misaligned address 0x7fffc64ef121 for type 'int', which requires 4 byte alignment
+0x7fffc64ef121: note: pointer points here
+ 55 00 00  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  00 00 00 00 00
+              ^ 

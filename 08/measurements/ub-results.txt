@@ -1,0 +1,42 @@
+=== UB1 O0 ===
+1
+Exit code: 0
+=== UB1 O2 ===
+1
+Exit code: 0
+=== UB2 O0 ===
+-256
+Exit code: 0
+=== UB2 O2 ===
+-256
+Exit code: 0
+=== UB3 O0 ===
+0
+Exit code: 0
+=== UB3 O2 ===
+0
+Exit code: 0
+=== UB4 O0 ===
+timeout: отслеживаемая команда завершилась созданием дампа
+Exit code: 139
+=== UB4 O2 ===
+timeout: отслеживаемая команда завершилась созданием дампа
+Exit code: 139
+=== UB5 O0 ===
+0
+Exit code: 0
+=== UB5 O2 ===
+1
+Exit code: 0
+=== UB6 O0 ===
+10
+Exit code: 0
+=== UB6 O2 ===
+5
+Exit code: 0
+=== UB7 O0 ===
+0
+Exit code: 0
+=== UB7 O2 ===
+0
+Exit code: 0

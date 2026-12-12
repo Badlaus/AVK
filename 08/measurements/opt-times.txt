@@ -1,0 +1,5 @@
+O0 1.060786 ns/element
+O1 0.691751 ns/element
+O2 0.426634 ns/element
+O3 0.927689 ns/element
+native 0.410889 ns/element

@@ -1,0 +1,79 @@
+
+opt_O3:     формат файла elf64-x86-64
+
+
+Дизассемблирование раздела .init:
+
+Дизассемблирование раздела .plt:
+
+Дизассемблирование раздела .text:
+
+00000000000013a0 <add_arrays>:
+    13a0:	49 89 d1             	mov    r9,rdx
+    13a3:	49 89 f0             	mov    r8,rsi
+    13a6:	48 89 ca             	mov    rdx,rcx
+    13a9:	48 85 c9             	test   rcx,rcx
+    13ac:	0f 84 e2 00 00 00    	je     1494 <add_arrays+0xf4>
+    13b2:	48 83 f9 01          	cmp    rcx,0x1
+    13b6:	0f 84 ac 00 00 00    	je     1468 <add_arrays+0xc8>
+    13bc:	48 8d 47 fc          	lea    rax,[rdi-0x4]
+    13c0:	48 89 c1             	mov    rcx,rax
+    13c3:	48 29 f1             	sub    rcx,rsi
+    13c6:	48 83 f9 08          	cmp    rcx,0x8
+    13ca:	0f 86 98 00 00 00    	jbe    1468 <add_arrays+0xc8>
+    13d0:	4c 29 c8             	sub    rax,r9
+    13d3:	48 83 f8 08          	cmp    rax,0x8
+    13d7:	0f 86 8b 00 00 00    	jbe    1468 <add_arrays+0xc8>
+    13dd:	48 8d 42 ff          	lea    rax,[rdx-0x1]
+    13e1:	48 83 f8 02          	cmp    rax,0x2
+    13e5:	0f 86 aa 00 00 00    	jbe    1495 <add_arrays+0xf5>
+    13eb:	48 89 d1             	mov    rcx,rdx
+    13ee:	31 c0                	xor    eax,eax
+    13f0:	48 c1 e9 02          	shr    rcx,0x2
+    13f4:	48 89 ce             	mov    rsi,rcx
+    13f7:	48 c1 e6 04          	shl    rsi,0x4
+    13fb:	0f 1f 44 00 00       	nop    DWORD PTR [rax+rax*1+0x0]
+    1400:	f3 41 0f 6f 04 00    	movdqu xmm0,XMMWORD PTR [r8+rax*1]
+    1406:	f3 41 0f 6f 14 01    	movdqu xmm2,XMMWORD PTR [r9+rax*1]
+    140c:	66 0f fe c2          	paddd  xmm0,xmm2
+    1410:	0f 11 04 07          	movups XMMWORD PTR [rdi+rax*1],xmm0
+    1414:	48 83 c0 10          	add    rax,0x10
+    1418:	48 39 f0             	cmp    rax,rsi
+    141b:	75 e3                	jne    1400 <add_arrays+0x60>
+    141d:	48 8d 04 8d 00 00 00 	lea    rax,[rcx*4+0x0]
+    1424:	00 
+    1425:	48 39 c2             	cmp    rdx,rax
+    1428:	74 6a                	je     1494 <add_arrays+0xf4>
+    142a:	48 29 c2             	sub    rdx,rax
+    142d:	48 83 fa 01          	cmp    rdx,0x1
+    1431:	74 24                	je     1457 <add_arrays+0xb7>
+    1433:	f3 41 0f 7e 04 80    	movq   xmm0,QWORD PTR [r8+rax*4]
+    1439:	f3 41 0f 7e 0c 81    	movq   xmm1,QWORD PTR [r9+rax*4]
+    143f:	48 89 d1             	mov    rcx,rdx
+    1442:	48 83 e1 fe          	and    rcx,0xfffffffffffffffe
+    1446:	83 e2 01             	and    edx,0x1
+    1449:	66 0f fe c1          	paddd  xmm0,xmm1
+    144d:	66 0f d6 04 87       	movq   QWORD PTR [rdi+rax*4],xmm0
+    1452:	74 40                	je     1494 <add_arrays+0xf4>
+    1454:	48 01 c8             	add    rax,rcx
+    1457:	41 8b 14 81          	mov    edx,DWORD PTR [r9+rax*4]
+    145b:	41 03 14 80          	add    edx,DWORD PTR [r8+rax*4]
+    145f:	89 14 87             	mov    DWORD PTR [rdi+rax*4],edx
+    1462:	c3                   	ret
+    1463:	0f 1f 44 00 00       	nop    DWORD PTR [rax+rax*1+0x0]
+    1468:	31 c0                	xor    eax,eax
+    146a:	66 66 2e 0f 1f 84 00 	data16 cs nop WORD PTR [rax+rax*1+0x0]
+    1471:	00 00 00 00 
+    1475:	66 66 2e 0f 1f 84 00 	data16 cs nop WORD PTR [rax+rax*1+0x0]
+    147c:	00 00 00 00 
+    1480:	41 8b 0c 81          	mov    ecx,DWORD PTR [r9+rax*4]
+    1484:	41 03 0c 80          	add    ecx,DWORD PTR [r8+rax*4]
+    1488:	89 0c 87             	mov    DWORD PTR [rdi+rax*4],ecx
+    148b:	48 83 c0 01          	add    rax,0x1
+    148f:	48 39 c2             	cmp    rdx,rax
+    1492:	75 ec                	jne    1480 <add_arrays+0xe0>
+    1494:	c3                   	ret
+    1495:	31 c0                	xor    eax,eax
+    1497:	eb 9a                	jmp    1433 <add_arrays+0x93>
+
+Дизассемблирование раздела .fini:

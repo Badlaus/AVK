@@ -1,0 +1,45 @@
+
+alias_restrict_no_sa:     формат файла elf64-x86-64
+
+
+Дизассемблирование раздела .init:
+
+Дизассемблирование раздела .plt:
+
+Дизассемблирование раздела .text:
+
+00000000000012a0 <add>:
+    12a0:	49 89 d0             	mov    r8,rdx
+    12a3:	41 89 c9             	mov    r9d,ecx
+    12a6:	85 c9                	test   ecx,ecx
+    12a8:	7e 51                	jle    12fb <add+0x5b>
+    12aa:	8d 41 ff             	lea    eax,[rcx-0x1]
+    12ad:	83 f8 02             	cmp    eax,0x2
+    12b0:	76 4a                	jbe    12fc <add+0x5c>
+    12b2:	89 ca                	mov    edx,ecx
+    12b4:	31 c0                	xor    eax,eax
+    12b6:	c1 ea 02             	shr    edx,0x2
+    12b9:	89 d1                	mov    ecx,edx
+    12bb:	48 c1 e1 04          	shl    rcx,0x4
+    12bf:	90                   	nop
+    12c0:	f3 0f 6f 04 06       	movdqu xmm0,XMMWORD PTR [rsi+rax*1]
+    12c5:	f3 41 0f 6f 0c 00    	movdqu xmm1,XMMWORD PTR [r8+rax*1]
+    12cb:	66 0f fe c1          	paddd  xmm0,xmm1
+    12cf:	0f 11 04 07          	movups XMMWORD PTR [rdi+rax*1],xmm0
+    12d3:	48 83 c0 10          	add    rax,0x10
+    12d7:	48 39 c8             	cmp    rax,rcx
+    12da:	75 e4                	jne    12c0 <add+0x20>
+    12dc:	8d 04 95 00 00 00 00 	lea    eax,[rdx*4+0x0]
+    12e3:	41 39 c1             	cmp    r9d,eax
+    12e6:	74 13                	je     12fb <add+0x5b>
+    12e8:	41 8b 14 80          	mov    edx,DWORD PTR [r8+rax*4]
+    12ec:	03 14 86             	add    edx,DWORD PTR [rsi+rax*4]
+    12ef:	89 14 87             	mov    DWORD PTR [rdi+rax*4],edx
+    12f2:	48 83 c0 01          	add    rax,0x1
+    12f6:	41 39 c1             	cmp    r9d,eax
+    12f9:	7f ed                	jg     12e8 <add+0x48>
+    12fb:	c3                   	ret
+    12fc:	31 c0                	xor    eax,eax
+    12fe:	eb e8                	jmp    12e8 <add+0x48>
+
+Дизассемблирование раздела .fini:

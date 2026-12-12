@@ -1,0 +1,5 @@
+==24427== Helgrind, a thread error detector
+==24427== Copyright (C) 2007-2024, and GNU GPL'd, by OpenWorks LLP et al.
+==24427== Using Valgrind-3.25.1 and LibVEX; rerun with -h for copyright info
+==24427== Command: ./race
+==24427== 

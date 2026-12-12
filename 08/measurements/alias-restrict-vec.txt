@@ -1,0 +1,14 @@
+alias_restrict.c:5:23: optimized: loop vectorized using 16 byte vectors and unroll factor 4
+alias_restrict.c:3:6: note: vectorized 1 loops in function.
+alias_restrict.c:6:21: note: ***** Analysis failed with vector mode V4SI
+alias_restrict.c:6:21: note: ***** The result for vector mode V16QI would be the same
+alias_restrict.c:6:21: note: ***** Re-trying analysis with vector mode V8QI
+alias_restrict.c:6:21: note: ***** Analysis failed with vector mode V8QI
+alias_restrict.c:6:21: note: ***** Re-trying analysis with vector mode V4QI
+alias_restrict.c:6:21: note: ***** Analysis failed with vector mode V4QI
+alias_restrict.c:5:23: optimized: loop vectorized using 16 byte vectors and unroll factor 4
+alias_restrict.c:13:23: optimized: loop vectorized using 16 byte vectors and unroll factor 4
+alias_restrict.c:9:5: note: vectorized 2 loops in function.
+alias_restrict.c:20:5: missed: statement clobbers memory: printf ("%d\n", _2);
+alias_restrict.c:20:5: note: ***** Analysis failed with vector mode V4SI
+alias_restrict.c:20:5: note: ***** Skipping vector mode V16QI, which would repeat the analysis for V4SI

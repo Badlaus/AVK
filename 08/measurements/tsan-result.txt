@@ -1,0 +1,37 @@
+==================
+WARNING: ThreadSanitizer: data race (pid=23354)
+  Write of size 1 at 0x55e31aa14698 by thread T2:
+    #0 writer() /home/bvs/AVK/08/race.cpp:14:11 (race_tsan+0xef936) (BuildId: 48593b60a6f47a0462ac25713fa3c2661480dee2)
+    #1 void std::__invoke_impl<void, void (*)()>(std::__invoke_other, void (*&&)()) /usr/bin/../lib64/gcc/x86_64-pc-linux-gnu/16/../../../../include/c++/16/bits/invoke.h:63:14 (race_tsan+0xefc49) (BuildId: 48593b60a6f47a0462ac25713fa3c2661480dee2)
+    #2 std::__invoke_result<void (*)()>::type std::__invoke<void (*)()>(void (*&&)()) /usr/bin/../lib64/gcc/x86_64-pc-linux-gnu/16/../../../../include/c++/16/bits/invoke.h:98:14 (race_tsan+0xefc49)
+    #3 void std::thread::_Invoker<std::tuple<void (*)()>>::_M_invoke<0ul>(std::_Index_tuple<0ul>) /usr/bin/../lib64/gcc/x86_64-pc-linux-gnu/16/../../../../include/c++/16/bits/std_thread.h:303:13 (race_tsan+0xefc49)
+    #4 std::thread::_Invoker<std::tuple<void (*)()>>::operator()() /usr/bin/../lib64/gcc/x86_64-pc-linux-gnu/16/../../../../include/c++/16/bits/std_thread.h:310:11 (race_tsan+0xefc49)
+    #5 std::thread::_State_impl<std::thread::_Invoker<std::tuple<void (*)()>>>::_M_run() /usr/bin/../lib64/gcc/x86_64-pc-linux-gnu/16/../../../../include/c++/16/bits/std_thread.h:255:13 (race_tsan+0xefc49)
+    #6 execute_native_thread_routine /usr/src/debug/gcc/gcc-build/x86_64-pc-linux-gnu/libstdc++-v3/src/c++11/../../../../../gcc/libstdc++-v3/src/c++11/thread.cc:105:18 (libstdc++.so.6+0xea858) (BuildId: 5b8d3de442de987b24d0e3679533068f2ae62497)
+
+  Previous read of size 1 at 0x55e31aa14698 by thread T1:
+    #0 reader() /home/bvs/AVK/08/race.cpp:8:13 (race_tsan+0xef8f7) (BuildId: 48593b60a6f47a0462ac25713fa3c2661480dee2)
+    #1 void std::__invoke_impl<void, void (*)()>(std::__invoke_other, void (*&&)()) /usr/bin/../lib64/gcc/x86_64-pc-linux-gnu/16/../../../../include/c++/16/bits/invoke.h:63:14 (race_tsan+0xefc49) (BuildId: 48593b60a6f47a0462ac25713fa3c2661480dee2)
+    #2 std::__invoke_result<void (*)()>::type std::__invoke<void (*)()>(void (*&&)()) /usr/bin/../lib64/gcc/x86_64-pc-linux-gnu/16/../../../../include/c++/16/bits/invoke.h:98:14 (race_tsan+0xefc49)
+    #3 void std::thread::_Invoker<std::tuple<void (*)()>>::_M_invoke<0ul>(std::_Index_tuple<0ul>) /usr/bin/../lib64/gcc/x86_64-pc-linux-gnu/16/../../../../include/c++/16/bits/std_thread.h:303:13 (race_tsan+0xefc49)
+    #4 std::thread::_Invoker<std::tuple<void (*)()>>::operator()() /usr/bin/../lib64/gcc/x86_64-pc-linux-gnu/16/../../../../include/c++/16/bits/std_thread.h:310:11 (race_tsan+0xefc49)
+    #5 std::thread::_State_impl<std::thread::_Invoker<std::tuple<void (*)()>>>::_M_run() /usr/bin/../lib64/gcc/x86_64-pc-linux-gnu/16/../../../../include/c++/16/bits/std_thread.h:255:13 (race_tsan+0xefc49)
+    #6 execute_native_thread_routine /usr/src/debug/gcc/gcc-build/x86_64-pc-linux-gnu/libstdc++-v3/src/c++11/../../../../../gcc/libstdc++-v3/src/c++11/thread.cc:105:18 (libstdc++.so.6+0xea858) (BuildId: 5b8d3de442de987b24d0e3679533068f2ae62497)
+
+  Location is global 'ready' of size 1 at 0x55e31aa14698 (race_tsan+0x14a6698)
+
+  Thread T2 (tid=23357, running) created by main thread at:
+    #0 pthread_create <null> (race_tsan+0x682be) (BuildId: 48593b60a6f47a0462ac25713fa3c2661480dee2)
+    #1 __gthread_create(unsigned long*, void* (*)(void*), void*) /usr/src/debug/gcc/gcc-build/x86_64-pc-linux-gnu/libstdc++-v3/include/x86_64-pc-linux-gnu/bits/gthr-default.h:709:35 (libstdc++.so.6+0xea961) (BuildId: 5b8d3de442de987b24d0e3679533068f2ae62497)
+    #2 std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State>>, void (*)()) /usr/src/debug/gcc/gcc-build/x86_64-pc-linux-gnu/libstdc++-v3/src/c++11/../../../../../gcc/libstdc++-v3/src/c++11/thread.cc:173:37 (libstdc++.so.6+0xea961)
+    #3 <null> <null> (libc.so.6+0x27780) (BuildId: 6961407ef2e7877eabf5ed8c5a39aea9de7194c1)
+
+  Thread T1 (tid=23356, running) created by main thread at:
+    #0 pthread_create <null> (race_tsan+0x682be) (BuildId: 48593b60a6f47a0462ac25713fa3c2661480dee2)
+    #1 __gthread_create(unsigned long*, void* (*)(void*), void*) /usr/src/debug/gcc/gcc-build/x86_64-pc-linux-gnu/libstdc++-v3/include/x86_64-pc-linux-gnu/bits/gthr-default.h:709:35 (libstdc++.so.6+0xea961) (BuildId: 5b8d3de442de987b24d0e3679533068f2ae62497)
+    #2 std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State>>, void (*)()) /usr/src/debug/gcc/gcc-build/x86_64-pc-linux-gnu/libstdc++-v3/src/c++11/../../../../../gcc/libstdc++-v3/src/c++11/thread.cc:173:37 (libstdc++.so.6+0xea961)
+    #3 <null> <null> (libc.so.6+0x27780) (BuildId: 6961407ef2e7877eabf5ed8c5a39aea9de7194c1)
+
+SUMMARY: ThreadSanitizer: data race /home/bvs/AVK/08/race.cpp:14:11 in writer()
+==================
+ThreadSanitizer: reported 1 warnings

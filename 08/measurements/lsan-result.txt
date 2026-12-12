@@ -1,0 +1,9 @@
+
+=================================================================
+==23034==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 10 byte(s) in 1 object(s) allocated from:
+    #0 0x7fa74db2c0c1 in malloc (/usr/lib/libasan.so.8+0x12c0c1) (BuildId: b8a4241051a1621937fdc46e867ba7ecb56d96ea)
+    #1 0x563b21f5a1c5 in main /home/bvs/AVK/08/leak.c:5
+
+SUMMARY: AddressSanitizer: 10 byte(s) leaked in 1 allocation(s).

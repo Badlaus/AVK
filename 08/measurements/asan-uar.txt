@@ -1,0 +1,5 @@
+==20421==ERROR: AddressSanitizer: stack-use-after-return on address 0x7bea07af0020 at pc 0x563b6b4b7dcd bp 0x7ffdcaf16000 sp 0x7ffdcaf15ff8
+READ of size 4 at 0x7bea07af0020 thread T0
+Address 0x7bea07af0020 is located in stack of thread T0 at offset 32 in frame
+    [32, 36) 'x' (line 5) <== Memory access at offset 32 is inside this variable
+SUMMARY: AddressSanitizer: stack-use-after-return /home/bvs/AVK/08/asan5.c:12:20 in main

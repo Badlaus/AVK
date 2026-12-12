@@ -1,0 +1,18 @@
+=== ASan 1 ===
+==20304==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7b6ea51e0028 at pc 0x55e0ac1d31cb bp 0x7ffc50d49e10 sp 0x7ffc50d49e00
+WRITE of size 1 at 0x7b6ea51e0028 thread T0
+0x7b6ea51e0028 is located 8 bytes after 16-byte region [0x7b6ea51e0010,0x7b6ea51e0020)
+allocated by thread T0 here:
+SUMMARY: AddressSanitizer: heap-buffer-overflow /home/bvs/AVK/08/asan1.c:6 in main
+=== ASan 2 ===
+=== ASan 3 ===
+==20310==ERROR: AddressSanitizer: global-buffer-overflow on address 0x5626799062b4 at pc 0x5626799031ea bp 0x7ffe52696090 sp 0x7ffe52696080
+READ of size 4 at 0x5626799062b4 thread T0
+0x5626799062b4 is located 4 bytes after global variable 'a' defined in 'asan3.c:3:5' (0x562679906120) of size 400
+SUMMARY: AddressSanitizer: global-buffer-overflow /home/bvs/AVK/08/asan3.c:7 in main
+=== ASan 4 ===
+==20312==ERROR: AddressSanitizer: heap-use-after-free on address 0x7b3943be0010 at pc 0x559700dcd204 bp 0x7ffc4519da30 sp 0x7ffc4519da20
+READ of size 4 at 0x7b3943be0010 thread T0
+0x7b3943be0010 is located 0 bytes inside of 4-byte region [0x7b3943be0010,0x7b3943be0014)
+previously allocated by thread T0 here:
+SUMMARY: AddressSanitizer: heap-use-after-free /home/bvs/AVK/08/asan4.c:9 in main

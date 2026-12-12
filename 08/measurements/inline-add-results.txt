@@ -1,0 +1,5 @@
+5 + 7: asm=12 C=12 intrinsic=12
+-5 + 7: asm=2 C=2 intrinsic=2
+-5 + -7: asm=-12 C=-12 intrinsic=-12
+0 + 10: asm=10 C=10 intrinsic=10
+100 + 200: asm=300 C=300 intrinsic=300

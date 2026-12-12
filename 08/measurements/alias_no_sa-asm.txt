@@ -1,0 +1,29 @@
+
+alias_no_sa:     формат файла elf64-x86-64
+
+
+Дизассемблирование раздела .init:
+
+Дизассемблирование раздела .plt:
+
+Дизассемблирование раздела .text:
+
+00000000000012a0 <add>:
+    12a0:	49 89 d0             	mov    r8,rdx
+    12a3:	85 c9                	test   ecx,ecx
+    12a5:	7e 2c                	jle    12d3 <add+0x33>
+    12a7:	89 c9                	mov    ecx,ecx
+    12a9:	31 c0                	xor    eax,eax
+    12ab:	48 c1 e1 02          	shl    rcx,0x2
+    12af:	66 0f 1f 44 00 00    	nop    WORD PTR [rax+rax*1+0x0]
+    12b5:	66 66 2e 0f 1f 84 00 	data16 cs nop WORD PTR [rax+rax*1+0x0]
+    12bc:	00 00 00 00 
+    12c0:	41 8b 14 00          	mov    edx,DWORD PTR [r8+rax*1]
+    12c4:	03 14 06             	add    edx,DWORD PTR [rsi+rax*1]
+    12c7:	89 14 07             	mov    DWORD PTR [rdi+rax*1],edx
+    12ca:	48 83 c0 04          	add    rax,0x4
+    12ce:	48 39 c1             	cmp    rcx,rax
+    12d1:	75 ed                	jne    12c0 <add+0x20>
+    12d3:	c3                   	ret
+
+Дизассемблирование раздела .fini:

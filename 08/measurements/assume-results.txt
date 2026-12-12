@@ -1,0 +1,6 @@
+=== x = 10 ===
+Without assume: 5
+With assume: 5
+=== x = -1 ===
+Without assume: 0
+With assume: -1
