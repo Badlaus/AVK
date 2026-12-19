@@ -1,0 +1,6 @@
+Model name:                              12th Gen Intel(R) Core(TM) i7-1255U
+NAME ONE-SIZE ALL-SIZE WAYS TYPE        LEVEL  SETS PHY-LINE COHERENCY-SIZE
+L1d     49152   360448   12 Data            1    64        1             64
+L1i     32768   589824    8 Instruction     1    64        1             64
+L2    1310720  6815744   10 Unified         2  2048        1             64
+L3   12582912 12582912   12 Unified         3 16384        1             64

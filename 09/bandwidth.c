@@ -10,9 +10,13 @@ static double now(void) {
 }
 
 int main(int argc, char **argv) {
-    size_t bytes = argc > 1
-        ? strtoull(argv[1], NULL, 10)
-        : 256u * 1024u * 1024u;
+    char *end;
+    long size = argc == 2 ? strtol(argv[1], &end, 10) : 0;
+    if (size < 4096 || size > (1L << 30) || *end) {
+        fprintf(stderr, "Usage: %s BYTES (4096..1073741824)\n", argv[0]);
+        return 1;
+    }
+    size_t bytes = (size_t)size;
 
     uint8_t *a = malloc(bytes);
     if (!a) return 1;
@@ -29,12 +33,15 @@ int main(int argc, char **argv) {
         __asm__ volatile("" ::: "memory");
         double t0 = now();
 
-        for (size_t i = 0; i + 3 < bytes; i += 4) {
+        size_t i = 0;
+        for (; i + 3 < bytes; i += 4) {
             s0 += a[i];
             s1 += a[i+1];
             s2 += a[i+2];
             s3 += a[i+3];
         }
+        for (; i < bytes; i++)
+            s0 += a[i];
 
         double t = now() - t0;
         if (t < best_r) best_r = t;
@@ -54,6 +61,7 @@ int main(int argc, char **argv) {
         sink ^= a[0];
     }
 
+    (void)sink;
     printf("%zu %.2f %.2f\n", bytes,
            bytes / best_r / 1e9,
            bytes / best_w / 1e9);
