@@ -3,5 +3,18 @@
 !/*.c
 !/*.py
 !/README.md
+
+# Результаты измерений, графики и текстовые данные
 !/measurements/
-!/measurements/**
+!/measurements/*.csv
+!/measurements/*.png
+!/measurements/*.txt
+!/measurements/current/
+!/measurements/current/*.csv
+!/measurements/current/*.png
+!/measurements/current/*.txt
+
+# Скрытые и временные файлы с разрешённым расширением
+/measurements/**/.*
+/measurements/**/~*
+/measurements/**/*.tmp.*
