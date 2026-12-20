@@ -1,0 +1,6 @@
+Events disabled
+Events enabled
+Events disabled
+161.12;MiB;uncore_imc_free_running_0/data_read/;232969594;100.00;;
+161.44;MiB;uncore_imc_free_running_1/data_read/;232968880;100.00;;
+ijk,232602811,42

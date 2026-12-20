@@ -1,0 +1,133 @@
+case,stdout,perf_counter
+align/256KiB/aligned/rep1,experiment=align n=65536 reps=2000 mode=aligned ptr_mod64=0 time_ns=11717550 checksum=1135fc801ae90383,
+align/256KiB/aligned/rep2,experiment=align n=65536 reps=2000 mode=aligned ptr_mod64=0 time_ns=13105890 checksum=1135fc801ae90383,
+align/256KiB/aligned/rep3,experiment=align n=65536 reps=2000 mode=aligned ptr_mod64=0 time_ns=10934342 checksum=1135fc801ae90383,
+align/256KiB/shift4/rep1,experiment=align n=65536 reps=2000 mode=shift4 ptr_mod64=4 time_ns=14572087 checksum=1135fc801ae90383,
+align/256KiB/shift4/rep2,experiment=align n=65536 reps=2000 mode=shift4 ptr_mod64=4 time_ns=14403727 checksum=1135fc801ae90383,
+align/256KiB/shift4/rep3,experiment=align n=65536 reps=2000 mode=shift4 ptr_mod64=4 time_ns=13684088 checksum=1135fc801ae90383,
+align/4KiB/aligned/rep1,experiment=align n=1024 reps=100000 mode=aligned ptr_mod64=0 time_ns=5448923 checksum=5b1cb59aace13383,
+align/4KiB/aligned/rep2,experiment=align n=1024 reps=100000 mode=aligned ptr_mod64=0 time_ns=5484906 checksum=5b1cb59aace13383,
+align/4KiB/aligned/rep3,experiment=align n=1024 reps=100000 mode=aligned ptr_mod64=0 time_ns=4479944 checksum=5b1cb59aace13383,
+align/4KiB/shift4/rep1,experiment=align n=1024 reps=100000 mode=shift4 ptr_mod64=4 time_ns=6382996 checksum=5b1cb59aace13383,
+align/4KiB/shift4/rep2,experiment=align n=1024 reps=100000 mode=shift4 ptr_mod64=4 time_ns=6255202 checksum=5b1cb59aace13383,
+align/4KiB/shift4/rep3,experiment=align n=1024 reps=100000 mode=shift4 ptr_mod64=4 time_ns=6437800 checksum=5b1cb59aace13383,
+align/64MiB/aligned/rep1,experiment=align n=16777216 reps=2 mode=aligned ptr_mod64=0 time_ns=16126115 checksum=3b69ecd759e10383,
+align/64MiB/aligned/rep2,experiment=align n=16777216 reps=2 mode=aligned ptr_mod64=0 time_ns=16596597 checksum=3b69ecd759e10383,
+align/64MiB/aligned/rep3,experiment=align n=16777216 reps=2 mode=aligned ptr_mod64=0 time_ns=17132117 checksum=3b69ecd759e10383,
+align/64MiB/shift4/rep1,experiment=align n=16777216 reps=2 mode=shift4 ptr_mod64=4 time_ns=16770674 checksum=3b69ecd759e10383,
+align/64MiB/shift4/rep2,experiment=align n=16777216 reps=2 mode=shift4 ptr_mod64=4 time_ns=17168400 checksum=3b69ecd759e10383,
+align/64MiB/shift4/rep3,experiment=align n=16777216 reps=2 mode=shift4 ptr_mod64=4 time_ns=17871401 checksum=3b69ecd759e10383,
+matmul/ijk/cache_misses/rep1,experiment=matmul order=ijk n=768 time_ns=216889260 checksum=42 valid=1,1155641      cpu_core/cache-misses/u
+matmul/ijk/cache_misses/rep2,experiment=matmul order=ijk n=768 time_ns=217002512 checksum=42 valid=1,1248184      cpu_core/cache-misses/u
+matmul/ijk/cache_misses/rep3,experiment=matmul order=ijk n=768 time_ns=214290480 checksum=42 valid=1,1161841      cpu_core/cache-misses/u
+matmul/ijk/mem_load_dram/rep1,experiment=matmul order=ijk n=768 time_ns=217561791 checksum=42 valid=1,879761      cpu_core/mem_load_l3_miss_retired.local_dram/u
+matmul/ijk/mem_load_dram/rep2,experiment=matmul order=ijk n=768 time_ns=242945918 checksum=42 valid=1,1544457      cpu_core/mem_load_l3_miss_retired.local_dram/u
+matmul/ijk/mem_load_dram/rep3,experiment=matmul order=ijk n=768 time_ns=235564481 checksum=42 valid=1,1643854      cpu_core/mem_load_l3_miss_retired.local_dram/u
+matmul/ikj/cache_misses/rep1,experiment=matmul order=ikj n=768 time_ns=70420982 checksum=42 valid=1,1119012      cpu_core/cache-misses/u
+matmul/ikj/cache_misses/rep2,experiment=matmul order=ikj n=768 time_ns=54112127 checksum=42 valid=1,562902      cpu_core/cache-misses/u
+matmul/ikj/cache_misses/rep3,experiment=matmul order=ikj n=768 time_ns=54408225 checksum=42 valid=1,593554      cpu_core/cache-misses/u
+matmul/ikj/mem_load_dram/rep1,experiment=matmul order=ikj n=768 time_ns=70816441 checksum=42 valid=1,454653      cpu_core/mem_load_l3_miss_retired.local_dram/u
+matmul/ikj/mem_load_dram/rep2,experiment=matmul order=ikj n=768 time_ns=52958107 checksum=42 valid=1,285093      cpu_core/mem_load_l3_miss_retired.local_dram/u
+matmul/ikj/mem_load_dram/rep3,experiment=matmul order=ikj n=768 time_ns=53253064 checksum=42 valid=1,292662      cpu_core/mem_load_l3_miss_retired.local_dram/u
+points/aos_all/cache_misses/rep1,experiment=points variant=aos_all n=10000000 time_ns=8582677 result=6761906.000000 logical_B_per_point=12 line_bytes_per_point=12 valid=1,1680398      cpu_core/cache-misses/u
+points/aos_all/cache_misses/rep2,experiment=points variant=aos_all n=10000000 time_ns=9243648 result=6761906.000000 logical_B_per_point=12 line_bytes_per_point=12 valid=1,1693908      cpu_core/cache-misses/u
+points/aos_all/cache_misses/rep3,experiment=points variant=aos_all n=10000000 time_ns=8502721 result=6761906.000000 logical_B_per_point=12 line_bytes_per_point=12 valid=1,1683128      cpu_core/cache-misses/u
+points/aos_all/mem_load_dram/rep1,experiment=points variant=aos_all n=10000000 time_ns=8863566 result=6761906.000000 logical_B_per_point=12 line_bytes_per_point=12 valid=1,14299      cpu_core/mem_load_l3_miss_retired.local_dram/u
+points/aos_all/mem_load_dram/rep2,experiment=points variant=aos_all n=10000000 time_ns=9781553 result=6761906.000000 logical_B_per_point=12 line_bytes_per_point=12 valid=1,14346      cpu_core/mem_load_l3_miss_retired.local_dram/u
+points/aos_all/mem_load_dram/rep3,experiment=points variant=aos_all n=10000000 time_ns=9933733 result=6761906.000000 logical_B_per_point=12 line_bytes_per_point=12 valid=1,14465      cpu_core/mem_load_l3_miss_retired.local_dram/u
+points/aos_x/cache_misses/rep1,experiment=points variant=aos_x n=10000000 time_ns=7375053 result=3333334.000000 logical_B_per_point=4 line_bytes_per_point=12 valid=1,1801393      cpu_core/cache-misses/u
+points/aos_x/cache_misses/rep2,experiment=points variant=aos_x n=10000000 time_ns=7209600 result=3333334.000000 logical_B_per_point=4 line_bytes_per_point=12 valid=1,1800986      cpu_core/cache-misses/u
+points/aos_x/cache_misses/rep3,experiment=points variant=aos_x n=10000000 time_ns=7019271 result=3333334.000000 logical_B_per_point=4 line_bytes_per_point=12 valid=1,1801243      cpu_core/cache-misses/u
+points/aos_x/mem_load_dram/rep1,experiment=points variant=aos_x n=10000000 time_ns=6685361 result=3333334.000000 logical_B_per_point=4 line_bytes_per_point=12 valid=1,235627      cpu_core/mem_load_l3_miss_retired.local_dram/u
+points/aos_x/mem_load_dram/rep2,experiment=points variant=aos_x n=10000000 time_ns=6492656 result=3333334.000000 logical_B_per_point=4 line_bytes_per_point=12 valid=1,232364      cpu_core/mem_load_l3_miss_retired.local_dram/u
+points/aos_x/mem_load_dram/rep3,experiment=points variant=aos_x n=10000000 time_ns=6462809 result=3333334.000000 logical_B_per_point=4 line_bytes_per_point=12 valid=1,229625      cpu_core/mem_load_l3_miss_retired.local_dram/u
+points/soa_all/cache_misses/rep1,experiment=points variant=soa_all n=10000000 time_ns=5944404 result=6761906.000000 logical_B_per_point=12 line_bytes_per_point=12 valid=1,1462364      cpu_core/cache-misses/u
+points/soa_all/cache_misses/rep2,experiment=points variant=soa_all n=10000000 time_ns=5483067 result=6761906.000000 logical_B_per_point=12 line_bytes_per_point=12 valid=1,1480684      cpu_core/cache-misses/u
+points/soa_all/cache_misses/rep3,experiment=points variant=soa_all n=10000000 time_ns=7123739 result=6761906.000000 logical_B_per_point=12 line_bytes_per_point=12 valid=1,1460793      cpu_core/cache-misses/u
+points/soa_all/mem_load_dram/rep1,experiment=points variant=soa_all n=10000000 time_ns=5655688 result=6761906.000000 logical_B_per_point=12 line_bytes_per_point=12 valid=1,48266      cpu_core/mem_load_l3_miss_retired.local_dram/u
+points/soa_all/mem_load_dram/rep2,experiment=points variant=soa_all n=10000000 time_ns=5587651 result=6761906.000000 logical_B_per_point=12 line_bytes_per_point=12 valid=1,48875      cpu_core/mem_load_l3_miss_retired.local_dram/u
+points/soa_all/mem_load_dram/rep3,experiment=points variant=soa_all n=10000000 time_ns=8098809 result=6761906.000000 logical_B_per_point=12 line_bytes_per_point=12 valid=1,56883      cpu_core/mem_load_l3_miss_retired.local_dram/u
+points/soa_x/cache_misses/rep1,experiment=points variant=soa_x n=10000000 time_ns=5182077 result=3333334.000000 logical_B_per_point=4 line_bytes_per_point=4 valid=1,474285      cpu_core/cache-misses/u
+points/soa_x/cache_misses/rep2,experiment=points variant=soa_x n=10000000 time_ns=4863469 result=3333334.000000 logical_B_per_point=4 line_bytes_per_point=4 valid=1,451755      cpu_core/cache-misses/u
+points/soa_x/cache_misses/rep3,experiment=points variant=soa_x n=10000000 time_ns=4613313 result=3333334.000000 logical_B_per_point=4 line_bytes_per_point=4 valid=1,449350      cpu_core/cache-misses/u
+points/soa_x/mem_load_dram/rep1,experiment=points variant=soa_x n=10000000 time_ns=4979384 result=3333334.000000 logical_B_per_point=4 line_bytes_per_point=4 valid=1,967      cpu_core/mem_load_l3_miss_retired.local_dram/u
+points/soa_x/mem_load_dram/rep2,experiment=points variant=soa_x n=10000000 time_ns=5579735 result=3333334.000000 logical_B_per_point=4 line_bytes_per_point=4 valid=1,1331      cpu_core/mem_load_l3_miss_retired.local_dram/u
+points/soa_x/mem_load_dram/rep3,experiment=points variant=soa_x n=10000000 time_ns=5603012 result=3333334.000000 logical_B_per_point=4 line_bytes_per_point=4 valid=1,1241      cpu_core/mem_load_l3_miss_retired.local_dram/u
+transpose/block_128/cache_misses/rep1,experiment=transpose algo=block n=4096 b=128 time_ns=46800366 checksum=1c86a2d47578c383,2682228      cpu_core/cache-misses/u
+transpose/block_128/cache_misses/rep2,experiment=transpose algo=block n=4096 b=128 time_ns=45883790 checksum=1c86a2d47578c383,2608523      cpu_core/cache-misses/u
+transpose/block_128/cache_misses/rep3,experiment=transpose algo=block n=4096 b=128 time_ns=47112118 checksum=1c86a2d47578c383,2633708      cpu_core/cache-misses/u
+transpose/block_128/mem_load_dram/rep1,experiment=transpose algo=block n=4096 b=128 time_ns=46623647 checksum=1c86a2d47578c383,129816      cpu_core/mem_load_l3_miss_retired.local_dram/u
+transpose/block_128/mem_load_dram/rep2,experiment=transpose algo=block n=4096 b=128 time_ns=46640905 checksum=1c86a2d47578c383,125855      cpu_core/mem_load_l3_miss_retired.local_dram/u
+transpose/block_128/mem_load_dram/rep3,experiment=transpose algo=block n=4096 b=128 time_ns=47164680 checksum=1c86a2d47578c383,128518      cpu_core/mem_load_l3_miss_retired.local_dram/u
+transpose/block_16/cache_misses/rep1,experiment=transpose algo=block n=4096 b=16 time_ns=40760090 checksum=1c86a2d47578c383,3900650      cpu_core/cache-misses/u
+transpose/block_16/cache_misses/rep2,experiment=transpose algo=block n=4096 b=16 time_ns=40271597 checksum=1c86a2d47578c383,3903654      cpu_core/cache-misses/u
+transpose/block_16/cache_misses/rep3,experiment=transpose algo=block n=4096 b=16 time_ns=41719939 checksum=1c86a2d47578c383,3868889      cpu_core/cache-misses/u
+transpose/block_16/mem_load_dram/rep1,experiment=transpose algo=block n=4096 b=16 time_ns=41268908 checksum=1c86a2d47578c383,26593      cpu_core/mem_load_l3_miss_retired.local_dram/u
+transpose/block_16/mem_load_dram/rep2,experiment=transpose algo=block n=4096 b=16 time_ns=42978001 checksum=1c86a2d47578c383,25944      cpu_core/mem_load_l3_miss_retired.local_dram/u
+transpose/block_16/mem_load_dram/rep3,experiment=transpose algo=block n=4096 b=16 time_ns=41023953 checksum=1c86a2d47578c383,28178      cpu_core/mem_load_l3_miss_retired.local_dram/u
+transpose/block_256/cache_misses/rep1,experiment=transpose algo=block n=4096 b=256 time_ns=49139919 checksum=1c86a2d47578c383,2935795      cpu_core/cache-misses/u
+transpose/block_256/cache_misses/rep2,experiment=transpose algo=block n=4096 b=256 time_ns=47839420 checksum=1c86a2d47578c383,2868536      cpu_core/cache-misses/u
+transpose/block_256/cache_misses/rep3,experiment=transpose algo=block n=4096 b=256 time_ns=47886322 checksum=1c86a2d47578c383,2908733      cpu_core/cache-misses/u
+transpose/block_256/mem_load_dram/rep1,experiment=transpose algo=block n=4096 b=256 time_ns=47093209 checksum=1c86a2d47578c383,57604      cpu_core/mem_load_l3_miss_retired.local_dram/u
+transpose/block_256/mem_load_dram/rep2,experiment=transpose algo=block n=4096 b=256 time_ns=47548206 checksum=1c86a2d47578c383,61001      cpu_core/mem_load_l3_miss_retired.local_dram/u
+transpose/block_256/mem_load_dram/rep3,experiment=transpose algo=block n=4096 b=256 time_ns=47446904 checksum=1c86a2d47578c383,57197      cpu_core/mem_load_l3_miss_retired.local_dram/u
+transpose/block_32/cache_misses/rep1,experiment=transpose algo=block n=4096 b=32 time_ns=57425786 checksum=1c86a2d47578c383,5409041      cpu_core/cache-misses/u
+transpose/block_32/cache_misses/rep2,experiment=transpose algo=block n=4096 b=32 time_ns=110428594 checksum=1c86a2d47578c383,9660486      cpu_core/cache-misses/u
+transpose/block_32/cache_misses/rep3,experiment=transpose algo=block n=4096 b=32 time_ns=68137775 checksum=1c86a2d47578c383,5922303      cpu_core/cache-misses/u
+transpose/block_32/mem_load_dram/rep1,experiment=transpose algo=block n=4096 b=32 time_ns=83164970 checksum=1c86a2d47578c383,32635      cpu_core/mem_load_l3_miss_retired.local_dram/u
+transpose/block_32/mem_load_dram/rep2,experiment=transpose algo=block n=4096 b=32 time_ns=67949648 checksum=1c86a2d47578c383,25536      cpu_core/mem_load_l3_miss_retired.local_dram/u
+transpose/block_32/mem_load_dram/rep3,experiment=transpose algo=block n=4096 b=32 time_ns=55562573 checksum=1c86a2d47578c383,29293      cpu_core/mem_load_l3_miss_retired.local_dram/u
+transpose/block_330/cache_misses/rep1,experiment=transpose algo=block n=4096 b=330 time_ns=58047851 checksum=1c86a2d47578c383,2842547      cpu_core/cache-misses/u
+transpose/block_330/cache_misses/rep2,experiment=transpose algo=block n=4096 b=330 time_ns=58190243 checksum=1c86a2d47578c383,2834295      cpu_core/cache-misses/u
+transpose/block_330/cache_misses/rep3,experiment=transpose algo=block n=4096 b=330 time_ns=57292588 checksum=1c86a2d47578c383,2815055      cpu_core/cache-misses/u
+transpose/block_330/mem_load_dram/rep1,experiment=transpose algo=block n=4096 b=330 time_ns=57322749 checksum=1c86a2d47578c383,80232      cpu_core/mem_load_l3_miss_retired.local_dram/u
+transpose/block_330/mem_load_dram/rep2,experiment=transpose algo=block n=4096 b=330 time_ns=57496657 checksum=1c86a2d47578c383,79331      cpu_core/mem_load_l3_miss_retired.local_dram/u
+transpose/block_330/mem_load_dram/rep3,experiment=transpose algo=block n=4096 b=330 time_ns=59190669 checksum=1c86a2d47578c383,86066      cpu_core/mem_load_l3_miss_retired.local_dram/u
+transpose/block_404/cache_misses/rep1,experiment=transpose algo=block n=4096 b=404 time_ns=61506090 checksum=1c86a2d47578c383,3085203      cpu_core/cache-misses/u
+transpose/block_404/cache_misses/rep2,experiment=transpose algo=block n=4096 b=404 time_ns=61820436 checksum=1c86a2d47578c383,3066591      cpu_core/cache-misses/u
+transpose/block_404/cache_misses/rep3,experiment=transpose algo=block n=4096 b=404 time_ns=61072287 checksum=1c86a2d47578c383,3054190      cpu_core/cache-misses/u
+transpose/block_404/mem_load_dram/rep1,experiment=transpose algo=block n=4096 b=404 time_ns=60917740 checksum=1c86a2d47578c383,101371      cpu_core/mem_load_l3_miss_retired.local_dram/u
+transpose/block_404/mem_load_dram/rep2,experiment=transpose algo=block n=4096 b=404 time_ns=61412150 checksum=1c86a2d47578c383,101336      cpu_core/mem_load_l3_miss_retired.local_dram/u
+transpose/block_404/mem_load_dram/rep3,experiment=transpose algo=block n=4096 b=404 time_ns=61705742 checksum=1c86a2d47578c383,105366      cpu_core/mem_load_l3_miss_retired.local_dram/u
+transpose/block_511/cache_misses/rep1,experiment=transpose algo=block n=4096 b=511 time_ns=66763278 checksum=1c86a2d47578c383,3286434      cpu_core/cache-misses/u
+transpose/block_511/cache_misses/rep2,experiment=transpose algo=block n=4096 b=511 time_ns=66224355 checksum=1c86a2d47578c383,3202338      cpu_core/cache-misses/u
+transpose/block_511/cache_misses/rep3,experiment=transpose algo=block n=4096 b=511 time_ns=66622885 checksum=1c86a2d47578c383,3250624      cpu_core/cache-misses/u
+transpose/block_511/mem_load_dram/rep1,experiment=transpose algo=block n=4096 b=511 time_ns=65924718 checksum=1c86a2d47578c383,130310      cpu_core/mem_load_l3_miss_retired.local_dram/u
+transpose/block_511/mem_load_dram/rep2,experiment=transpose algo=block n=4096 b=511 time_ns=66007276 checksum=1c86a2d47578c383,132391      cpu_core/mem_load_l3_miss_retired.local_dram/u
+transpose/block_511/mem_load_dram/rep3,experiment=transpose algo=block n=4096 b=511 time_ns=65609357 checksum=1c86a2d47578c383,131376      cpu_core/mem_load_l3_miss_retired.local_dram/u
+transpose/block_64/cache_misses/rep1,experiment=transpose algo=block n=4096 b=64 time_ns=50642891 checksum=1c86a2d47578c383,3518538      cpu_core/cache-misses/u
+transpose/block_64/cache_misses/rep2,experiment=transpose algo=block n=4096 b=64 time_ns=50579716 checksum=1c86a2d47578c383,3462084      cpu_core/cache-misses/u
+transpose/block_64/cache_misses/rep3,experiment=transpose algo=block n=4096 b=64 time_ns=53946958 checksum=1c86a2d47578c383,3591550      cpu_core/cache-misses/u
+transpose/block_64/mem_load_dram/rep1,experiment=transpose algo=block n=4096 b=64 time_ns=50794030 checksum=1c86a2d47578c383,214686      cpu_core/mem_load_l3_miss_retired.local_dram/u
+transpose/block_64/mem_load_dram/rep2,experiment=transpose algo=block n=4096 b=64 time_ns=50767751 checksum=1c86a2d47578c383,208879      cpu_core/mem_load_l3_miss_retired.local_dram/u
+transpose/block_64/mem_load_dram/rep3,experiment=transpose algo=block n=4096 b=64 time_ns=49372837 checksum=1c86a2d47578c383,211017      cpu_core/mem_load_l3_miss_retired.local_dram/u
+transpose/block_7/cache_misses/rep1,experiment=transpose algo=block n=4096 b=7 time_ns=37666876 checksum=1c86a2d47578c383,6104372      cpu_core/cache-misses/u
+transpose/block_7/cache_misses/rep2,experiment=transpose algo=block n=4096 b=7 time_ns=39017802 checksum=1c86a2d47578c383,6124113      cpu_core/cache-misses/u
+transpose/block_7/cache_misses/rep3,experiment=transpose algo=block n=4096 b=7 time_ns=39455308 checksum=1c86a2d47578c383,6124403      cpu_core/cache-misses/u
+transpose/block_7/mem_load_dram/rep1,experiment=transpose algo=block n=4096 b=7 time_ns=38370751 checksum=1c86a2d47578c383,50915      cpu_core/mem_load_l3_miss_retired.local_dram/u
+transpose/block_7/mem_load_dram/rep2,experiment=transpose algo=block n=4096 b=7 time_ns=40115345 checksum=1c86a2d47578c383,53881      cpu_core/mem_load_l3_miss_retired.local_dram/u
+transpose/block_7/mem_load_dram/rep3,experiment=transpose algo=block n=4096 b=7 time_ns=38505242 checksum=1c86a2d47578c383,52240      cpu_core/mem_load_l3_miss_retired.local_dram/u
+transpose/block_78/cache_misses/rep1,experiment=transpose algo=block n=4096 b=78 time_ns=47661531 checksum=1c86a2d47578c383,3289344      cpu_core/cache-misses/u
+transpose/block_78/cache_misses/rep2,experiment=transpose algo=block n=4096 b=78 time_ns=48096786 checksum=1c86a2d47578c383,3210338      cpu_core/cache-misses/u
+transpose/block_78/cache_misses/rep3,experiment=transpose algo=block n=4096 b=78 time_ns=48048806 checksum=1c86a2d47578c383,3150297      cpu_core/cache-misses/u
+transpose/block_78/mem_load_dram/rep1,experiment=transpose algo=block n=4096 b=78 time_ns=48401965 checksum=1c86a2d47578c383,183720      cpu_core/mem_load_l3_miss_retired.local_dram/u
+transpose/block_78/mem_load_dram/rep2,experiment=transpose algo=block n=4096 b=78 time_ns=47362431 checksum=1c86a2d47578c383,187437      cpu_core/mem_load_l3_miss_retired.local_dram/u
+transpose/block_78/mem_load_dram/rep3,experiment=transpose algo=block n=4096 b=78 time_ns=46794465 checksum=1c86a2d47578c383,184898      cpu_core/mem_load_l3_miss_retired.local_dram/u
+transpose/block_93/cache_misses/rep1,experiment=transpose algo=block n=4096 b=93 time_ns=45102634 checksum=1c86a2d47578c383,2837227      cpu_core/cache-misses/u
+transpose/block_93/cache_misses/rep2,experiment=transpose algo=block n=4096 b=93 time_ns=47408268 checksum=1c86a2d47578c383,2975364      cpu_core/cache-misses/u
+transpose/block_93/cache_misses/rep3,experiment=transpose algo=block n=4096 b=93 time_ns=47133443 checksum=1c86a2d47578c383,2992146      cpu_core/cache-misses/u
+transpose/block_93/mem_load_dram/rep1,experiment=transpose algo=block n=4096 b=93 time_ns=49316729 checksum=1c86a2d47578c383,135969      cpu_core/mem_load_l3_miss_retired.local_dram/u
+transpose/block_93/mem_load_dram/rep2,experiment=transpose algo=block n=4096 b=93 time_ns=47690802 checksum=1c86a2d47578c383,134873      cpu_core/mem_load_l3_miss_retired.local_dram/u
+transpose/block_93/mem_load_dram/rep3,experiment=transpose algo=block n=4096 b=93 time_ns=46752820 checksum=1c86a2d47578c383,135486      cpu_core/mem_load_l3_miss_retired.local_dram/u
+transpose/naive/cache_misses/rep1,experiment=transpose algo=naive n=4096 b=0 time_ns=246033993 checksum=1c86a2d47578c383,13552088      cpu_core/cache-misses/u
+transpose/naive/cache_misses/rep2,experiment=transpose algo=naive n=4096 b=0 time_ns=247721106 checksum=1c86a2d47578c383,13576318      cpu_core/cache-misses/u
+transpose/naive/cache_misses/rep3,experiment=transpose algo=naive n=4096 b=0 time_ns=246361543 checksum=1c86a2d47578c383,13791925      cpu_core/cache-misses/u
+transpose/naive/mem_load_dram/rep1,experiment=transpose algo=naive n=4096 b=0 time_ns=242691626 checksum=1c86a2d47578c383,105216      cpu_core/mem_load_l3_miss_retired.local_dram/u
+transpose/naive/mem_load_dram/rep2,experiment=transpose algo=naive n=4096 b=0 time_ns=249019735 checksum=1c86a2d47578c383,111426      cpu_core/mem_load_l3_miss_retired.local_dram/u
+transpose/naive/mem_load_dram/rep3,experiment=transpose algo=naive n=4096 b=0 time_ns=207823818 checksum=1c86a2d47578c383,97528      cpu_core/mem_load_l3_miss_retired.local_dram/u
+transpose/rec/cache_misses/rep1,experiment=transpose algo=rec n=4096 b=0 time_ns=44582036 checksum=1c86a2d47578c383,2604474      cpu_core/cache-misses/u
+transpose/rec/cache_misses/rep2,experiment=transpose algo=rec n=4096 b=0 time_ns=44555398 checksum=1c86a2d47578c383,2597763      cpu_core/cache-misses/u
+transpose/rec/cache_misses/rep3,experiment=transpose algo=rec n=4096 b=0 time_ns=43382069 checksum=1c86a2d47578c383,2623053      cpu_core/cache-misses/u
+transpose/rec/mem_load_dram/rep1,experiment=transpose algo=rec n=4096 b=0 time_ns=43923225 checksum=1c86a2d47578c383,105367      cpu_core/mem_load_l3_miss_retired.local_dram/u
+transpose/rec/mem_load_dram/rep2,experiment=transpose algo=rec n=4096 b=0 time_ns=44385369 checksum=1c86a2d47578c383,107167      cpu_core/mem_load_l3_miss_retired.local_dram/u
+transpose/rec/mem_load_dram/rep3,experiment=transpose algo=rec n=4096 b=0 time_ns=44629904 checksum=1c86a2d47578c383,105526      cpu_core/mem_load_l3_miss_retired.local_dram/u
