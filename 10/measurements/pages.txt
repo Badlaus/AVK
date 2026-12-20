@@ -1,0 +1,25 @@
+CPU model: 12th Gen Intel(R) Core(TM) i7-1255U
+gcc --version: gcc (GCC) 16.2.1 20260810
+gcc flags: -O3 -march=native -Wall -Wextra
+THP mode:
+always [madvise] never
+Page sizes:
+base: 4096 bytes
+AnonHugePages:         0 kB
+Hugepagesize:       2048 kB
+THP PMD: 2097152 bytes
+lscpu -C -B:
+NAME ONE-SIZE ALL-SIZE WAYS TYPE        LEVEL  SETS PHY-LINE COHERENCY-SIZE
+L1d     49152   360448   12 Data            1    64        1             64
+L1i     32768   589824    8 Instruction     1    64        1             64
+L2    1310720  6815744   10 Unified         2  2048        1             64
+L3   12582912 12582912   12 Unified         3 16384        1             64
+chase stderr:
+mode=normal madvise(MADV_NOHUGEPAGE)=ok
+mode=normal array VMA 0x7f3580c00000-0x7f35c0c00000
+mode=normal smaps AnonHugePages:         0 kB
+mode=normal meminfo AnonHugePages:         0 kB
+mode=huge madvise(MADV_HUGEPAGE)=ok
+mode=huge array VMA 0x7f3580c00000-0x7f35c0c00000
+mode=huge smaps AnonHugePages:   1048576 kB
+mode=huge meminfo AnonHugePages:   1048576 kB
